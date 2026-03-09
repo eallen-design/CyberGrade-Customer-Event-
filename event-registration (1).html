@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberGrade x Druva — PopStroke Austin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1A6BFF;
+      --blue-dark:  #1251CC;
+      --blue-light: #E8F0FF;
+      --navy:       #0D1B2E;
+      --navy-mid:   #162035;
+      --white:      #FFFFFF;
+      --off-white:  #F5F7FA;
+      --gray-light: #E8ECF2;
+      --gray:       #8A96A8;
+      --text:       #1A2233;
+      --text-light: #4A5568;
+      --border:     #DDE3ED;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+    }
+
+    /* ── TOP NAV ── */
+    .topnav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .topnav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .topnav-logo .logo-mark {
+      width: 30px; height: 30px;
+      background: var(--blue);
+      border-radius: 6px;
+      display: grid; place-items: center;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .topnav-partners {
+      display: flex; align-items: center; gap: 16px;
+      font-size: 0.78rem; color: var(--gray); font-weight: 500;
+    }
+    .topnav-partners span { color: var(--text-light); font-weight: 600; }
+    .topnav-divider { width: 1px; height: 16px; background: var(--border); }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 0% 50%, rgba(26,107,255,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 100% 20%, rgba(26,107,255,0.10) 0%, transparent 60%),
+        linear-gradient(180deg, #0D1B2E 0%, #162035 100%);
+      padding: 72px 48px 80px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 18px;
+    }
+    .hero-eyebrow span { color: #5B9AFF; }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 .blue { color: #5B9AFF; }
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .tab {
+      padding: 10px 22px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gray);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+    .tab:hover { color: var(--text); }
+
+    /* ── CONTENT ── */
+    .content-section { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 36px; margin-bottom: 24px; }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .event-title { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .event-meta-line { font-size: 0.9rem; font-weight: 600; color: var(--text-light); margin-bottom: 4px; }
+    .event-desc { font-size: 0.92rem; color: var(--text-light); line-height: 1.75; margin-top: 16px; margin-bottom: 20px; }
+    .event-desc strong { color: var(--text); }
+
+    .details-heading { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 14px; margin-top: 4px; }
+    .detail-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 0.88rem; color: var(--text-light); }
+    .detail-item .di { font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .detail-item strong { color: var(--text); }
+
+    /* Why attend cards */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+    .why-card { background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: 20px 18px; }
+    .why-card-icon { font-size: 1.4rem; margin-bottom: 10px; }
+    .why-card-title { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .why-card-text { font-size: 0.8rem; color: var(--text-light); line-height: 1.6; }
+
+    /* Agenda */
+    .agenda-list { display: flex; flex-direction: column; gap: 2px; }
+    .agenda-item { display: grid; grid-template-columns: 90px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--gray-light); }
+    .agenda-item:last-child { border-bottom: none; }
+    .agenda-time { font-size: 0.75rem; font-weight: 700; color: var(--blue); letter-spacing: 0.04em; }
+    .agenda-session { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .agenda-note { font-size: 0.78rem; color: var(--gray); }
+
+    /* ── SIDEBAR ── */
+    .sidebar { position: sticky; top: 80px; }
+
+    .sidebar-meta-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .sidebar-meta-header {
+      background: var(--navy);
+      padding: 16px 20px;
+    }
+    .sidebar-meta-header .venue-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 2px; }
+    .sidebar-meta-header .venue-date { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+
+    .sidebar-meta-body { padding: 20px; }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .form-card-header {
+      background: var(--blue);
+      padding: 18px 20px;
+    }
+    .form-card-header .fc-title { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 2px; }
+    .form-card-header .fc-sub { font-size: 0.75rem; color: rgba(255,255,255,0.75); }
+
+    .seats-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .seats-label-text { font-size: 0.72rem; color: var(--gray); font-weight: 500; }
+    .seats-count { font-size: 0.72rem; color: var(--blue); font-weight: 700; }
+    .seats-bar { background: var(--gray-light); border-radius: 100px; height: 5px; margin-bottom: 18px; overflow: hidden; }
+    .seats-fill { height: 100%; width: 65%; background: var(--blue); border-radius: 100px; }
+
+    .form-body { padding: 20px; }
+
+    .fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .fg label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gray); }
+    .fg input, .fg select {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .fg input::placeholder { color: var(--gray); }
+    .fg input:focus, .fg select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,107,255,0.12);
+      background: white;
+    }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--blue);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 6px;
+    }
+    .submit-btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--gray);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .form-note a { color: var(--blue); text-decoration: none; }
+
+    /* organizer card */
+    .organizer-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .organizer-heading { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+    .organizer-name { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .organizer-role { font-size: 0.8rem; color: var(--text-light); margin-bottom: 2px; }
+    .organizer-company { font-size: 0.8rem; color: var(--text-light); margin-bottom: 8px; }
+    .organizer-email { font-size: 0.8rem; color: var(--blue); text-decoration: none; }
+    .organizer-email:hover { text-decoration: underline; }
+
+    /* partner badges */
+    .partner-strip {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 14px 20px;
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+    }
+    .partner-strip-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); margin-right: 4px; }
+    .partner-chip {
+      background: white; border: 1px solid var(--border); border-radius: 6px;
+      padding: 4px 12px; font-size: 0.75rem; font-weight: 600; color: var(--text-light);
+    }
+
+    /* success */
+    .success-state { display: none; padding: 24px 20px; text-align: center; }
+    .success-icon { width: 52px; height: 52px; background: #E8F5EE; border: 2px solid #22C55E; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 14px; font-size: 1.4rem; }
+    .success-title { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+    .success-msg { font-size: 0.82rem; color: var(--text-light); line-height: 1.7; }
+    .success-msg strong { color: var(--blue); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 24px 48px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .main-layout { grid-template-columns: 1fr; padding: 24px; }
+      .sidebar { position: static; }
+      .hero { padding: 48px 24px 56px; }
+      .topnav { padding: 0 24px; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .fg-row { grid-template-columns: 1fr; }
+      .agenda-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <a class="topnav-logo" href="https://www.cybergradetech.com" target="_blank">
+      <div class="logo-mark">CG</div>
+      CyberGrade Technologies
+    </a>
+    <div class="topnav-partners">
+      <span>In Partnership With</span>
+      <div class="topnav-divider"></div>
+      <span>Druva</span>
+      <div class="topnav-divider"></div>
+      <span>Dell Technologies</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span>PopStroke Austin · Austin, TX</span> &nbsp;·&nbsp; Exclusive Customer Event
+      </div>
+      <h1>
+        CyberGrade Technologies<br>
+        <span class="blue">Mini Golf with CyberGrade, Druva and Dell</span>
+      </h1>
+      <div class="hero-sub">An exclusive afternoon of cloud data protection insights — followed by mini golf, food &amp; drinks at PopStroke Austin.</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-layout">
+
+    <!-- LEFT CONTENT -->
+    <div class="left-col">
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <a class="tab active" href="#">Home</a>
+        <a class="tab" href="https://www.popstroke.com/location/austin/" target="_blank">Venue</a>
+      </div>
+
+      <!-- About -->
+      <div class="content-section">
+        <div class="section-heading">About This Event</div>
+
+        <div class="event-title">Mini Golf with CyberGrade, Druva and Dell</div>
+        <div class="event-meta-line">Date &amp; Time TBD</div>
+        <div class="event-meta-line">PopStroke Austin · 16535 Ranch Rd 620 N, Austin, TX 78717</div>
+
+        <p class="event-desc">
+          <strong>Join CyberGrade Technologies, Druva, and Dell Technologies</strong> for an exclusive, high-energy customer event at PopStroke Austin, where business meets fun on the putting green. This invite-only event blends cutting-edge cloud data protection insights with team-based mini golf, giving you the chance to learn, connect, and compete in a relaxed, social setting.
+          <br/><br/>
+          Whether you're exploring modern cloud backup for the first time or looking to optimize your existing Dell PowerProtect environment, you'll leave with real answers — and a great time.
+        </p>
+
+        <div class="details-heading">Event Details</div>
+        <div class="detail-item"><span class="di">📍</span><div><strong>Location:</strong> PopStroke Austin — 16535 Ranch Rd 620 N, Austin, TX 78717</div></div>
+        <div class="detail-item"><span class="di">📅</span><div><strong>Date:</strong> TBD — Register below to be notified</div></div>
+        <div class="detail-item"><span class="di">🕑</span><div><strong>Time:</strong> TBD</div></div>
+        <div class="detail-item"><span class="di">🎟️</span><div><strong>Cost:</strong> Complimentary — fully hosted by CyberGrade &amp; Druva</div></div>
+        <div class="detail-item"><span class="di">⛳</span><div><strong>Includes:</strong> Mini golf, food &amp; drinks, product deep-dive, and networking</div></div>
+      </div>
+
+      <!-- Why Attend -->
+      <div class="content-section">
+        <div class="section-heading">Why Attend</div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-card-icon">☁️</div>
+            <div class="why-card-title">Dell PowerProtect — Powered by Druva</div>
+            <div class="why-card-text">Get a hands-on look at Dell PowerProtect Backup Services — Dell's cloud-native SaaS backup platform built on Druva's Data Resiliency Cloud.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">🔒</div>
+            <div class="why-card-title">Ransomware Recovery in 2025</div>
+            <div class="why-card-text">Learn how organizations achieve rapid, air-gapped recovery from ransomware with immutable, cloud-scale backups.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">🤝</div>
+            <div class="why-card-title">Trusted Dell Partner Guidance</div>
+            <div class="why-card-text">CyberGrade is a premier Dell partner. Get real advice with zero pressure — we're invested in your long-term success.</div>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">⛳</div>
+            <div class="why-card-title">A Truly Memorable Experience</div>
+            <div class="why-card-text">Skip the ordinary lunch-and-learn. This event is designed to be fun, social, and worth your afternoon.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agenda -->
+      <div class="content-section">
+        <div class="section-heading">Event Flow</div>
+        <div class="agenda-list">
+          <div class="agenda-item">
+            <div class="agenda-time">Arrival</div>
+            <div>
+              <div class="agenda-session">👋 Welcome &amp; Networking</div>
+              <div class="agenda-note">Grab a drink, meet the CyberGrade and Druva teams</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">Session 1</div>
+            <div>
+              <div class="agenda-session">☁️ Dell PowerProtect Backup Services — Overview</div>
+              <div class="agenda-note">Presented by CyberGrade Technologies &amp; Druva</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">Session 2</div>
+            <div>
+              <div class="agenda-session">🔒 Ransomware: Detection, Recovery &amp; Resilience</div>
+              <div class="agenda-note">Real-world scenarios and how Dell PowerProtect addresses them</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">Q&amp;A</div>
+            <div>
+              <div class="agenda-session">💬 Open Discussion &amp; Live Demo</div>
+              <div class="agenda-note">Ask our team and Druva specialists anything</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">Evening</div>
+            <div>
+              <div class="agenda-session">⛳ Mini Golf, Food &amp; Drinks at PopStroke!</div>
+              <div class="agenda-note">Fully hosted — enjoy the course and great company</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Event Meta -->
+      <div class="sidebar-meta-card">
+        <div class="sidebar-meta-header">
+          <div class="venue-name">PopStroke Austin · Austin, TX 78717</div>
+          <div class="venue-date">Date &amp; Time TBD — Register to be notified</div>
+        </div>
+        <div class="sidebar-meta-body">
+
+          <!-- Form -->
+          <div class="form-card">
+            <div class="form-card-header">
+              <div class="fc-title">Reserve Your Spot</div>
+              <div class="fc-sub">Complimentary · Space is limited</div>
+            </div>
+            <div class="form-body">
+              <div id="form-content">
+                <div class="seats-row">
+                  <span class="seats-label-text">Seats filling fast</span>
+                  <span class="seats-count">Limited availability</span>
+                </div>
+                <div class="seats-bar"><div class="seats-fill"></div></div>
+
+                <div class="fg-row">
+                  <div class="fg">
+                    <label>First Name</label>
+                    <input type="text" id="firstName" placeholder="Jane"/>
+                  </div>
+                  <div class="fg">
+                    <label>Last Name</label>
+                    <input type="text" id="lastName" placeholder="Smith"/>
+                  </div>
+                </div>
+
+                <div class="fg">
+                  <label>Work Email</label>
+                  <input type="email" id="email" placeholder="jane@company.com"/>
+                </div>
+
+                <div class="fg">
+                  <label>Company</label>
+                  <input type="text" id="company" placeholder="Acme Corp"/>
+                </div>
+
+                <div class="fg">
+                  <label>Job Title</label>
+                  <input type="text" id="jobtitle" placeholder="IT Director"/>
+                </div>
+
+                <div class="fg">
+                  <label>Familiarity with Dell PowerProtect</label>
+                  <select id="familiarity">
+                    <option value="">Select one…</option>
+                    <option>Not familiar — looking to learn</option>
+                    <option>Heard of it, haven't evaluated</option>
+                    <option>Currently evaluating solutions</option>
+                    <option>Existing Dell / Druva customer</option>
+                  </select>
+                </div>
+
+                <div class="fg">
+                  <label>Dietary / Accessibility Needs</label>
+                  <select id="dietary">
+                    <option value="">No requirements</option>
+                    <option>Vegetarian</option>
+                    <option>Vegan</option>
+                    <option>Gluten-free</option>
+                    <option>Halal</option>
+                    <option>Kosher</option>
+                    <option>Wheelchair accessibility required</option>
+                    <option>Other (we'll follow up)</option>
+                  </select>
+                </div>
+
+                <button class="submit-btn" onclick="handleSubmit()">Register Now ⛳</button>
+                <p class="form-note">
+                  Invite-only · Complimentary event.<br>
+                  Questions? <a href="mailto:info@cybergradetech.com">info@cybergradetech.com</a>
+                </p>
+              </div>
+
+              <!-- SUCCESS -->
+              <div class="success-state" id="success-state">
+                <div class="success-icon">✓</div>
+                <div class="success-title">You're Registered!</div>
+                <p class="success-msg">
+                  Thanks! A confirmation is on its way to your inbox.<br><br>
+                  We'll see you at PopStroke Austin.<br><br>
+                  <strong>Questions? info@cybergradetech.com</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="partner-strip">
+              <span class="partner-strip-label">Hosted by</span>
+              <span class="partner-chip">CyberGrade</span>
+              <span class="partner-chip">Druva</span>
+              <span class="partner-chip">Dell Technologies</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Organizer -->
+      <div class="organizer-card">
+        <div class="organizer-heading">Event Organizer</div>
+        <div class="organizer-name">CyberGrade Technologies</div>
+        <div class="organizer-role">Your Dell Data Protection Partner</div>
+        <div class="organizer-company">Austin, TX</div>
+        <a class="organizer-email" href="mailto:info@cybergradetech.com">info@cybergradetech.com</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div>© 2025 CyberGrade Technologies LLC · In Partnership with Druva &amp; Dell Technologies &nbsp;·&nbsp; <a href="https://www.cybergradetech.com" target="_blank">cybergradetech.com</a></div>
+  </footer>
+
+  <script>
+    function handleSubmit() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName  = document.getElementById('lastName').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const company   = document.getElementById('company').value.trim();
+      if (!firstName || !lastName || !email || !company) {
+        alert('Please fill in your First Name, Last Name, Email, and Company.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
